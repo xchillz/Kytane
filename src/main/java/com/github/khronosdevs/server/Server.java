@@ -11,18 +11,35 @@ public final class Server {
     private static Server instance;
 
     private final MainLogger mainLogger;
+    private boolean running = true;
 
     private void tick() {
-        while (true) {}
+        final long tickRate = 50;
+        while (this.running) {
+            long startTime = System.currentTimeMillis();
+
+            // TODO: Add server tick logic.
+
+            long elapsed = System.currentTimeMillis() - startTime;
+            long sleep = tickRate - elapsed;
+            if (sleep > 0) {
+                try {
+                    Thread.sleep(sleep);
+                } catch (InterruptedException ignored) {}
+            }
+        }
     }
 
     public void start() {
         if (instance != null) {
             throw new IllegalStateException("Server is already running.");
         }
+        instance = this;
 
         this.tick();
     }
 
-    public void stop() {}
+    public void stop() {
+        this.running = false;
+    }
 }
