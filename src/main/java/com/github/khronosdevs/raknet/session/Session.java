@@ -12,7 +12,6 @@ import com.github.khronosdevs.raknet.session.service.SessionService;
 import com.github.khronosdevs.raknet.session.service.StreamService;
 import lombok.Getter;
 
-import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -176,11 +175,11 @@ public final class Session {
         this.sessionService.removeSession(this, reason);
     }
 
-    private void sendPacket(Packet packet) throws IOException {
+    private void sendPacket(Packet packet) {
         this.packetService.sendPacket(packet, this.address, this.port);
     }
 
-    public void sendQueue() throws IOException {
+    public void sendQueue() {
         if (!this.sendQueue.packets.isEmpty()) {
             this.sendQueue.seqNumber = sendSeqNumber++;
             this.sendPacket(sendQueue);
