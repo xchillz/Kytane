@@ -1,5 +1,6 @@
 package com.github.khronosdevs.server;
 
+import com.github.khronosdevs.item.ItemFactory;
 import com.github.khronosdevs.logger.MainLogger;
 import lombok.Data;
 import lombok.Getter;
@@ -36,6 +37,7 @@ public final class Server {
         }
         instance = this;
 
+        ItemFactory.init();
         this.tick();
     }
 
